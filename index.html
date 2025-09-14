@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Nails - Nome da Empresa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <img>
+        </div>
+        <a href="#">agendar</a>
+        <a href="#">seus horários</a>
+        <a href="#">localização</a>
+    </header>
+
+    <main>
+        <div id="status-message"></div>
+
+        <div class="calendar-container">
+            <h3>Escolha um horário para agendar seu atendimento:</h3>
+            <div id="schedule-list" class="schedule-list">
+                </div>
+        </div>
+
+        <form id="appointment-form">
+            <h2>Dados para o Agendamento</h2>
+            <input type="hidden" id="appointment-date" name="data">
+            <input type="hidden" id="appointment-time" name="horario">
+
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="nome" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="whatsapp">WhatsApp:</label>
+            <input type="text" id="whatsapp" name="whatsapp" required>
+
+            <label for="procedure">Procedimento:</label>
+            <select id="procedure" name="procedimento" required>
+                <option value="">Selecione um procedimento</option>
+                <option value="Alongamento de Fibra">Alongamento de Fibra</option>
+                <option value="Manutenção de Gel">Manutenção de Gel</option>
+                <option value="Esmaltação em Gel">Esmaltação em Gel</option>
+                <option value="Manicure Simples">Manicure Simples</option>
+            </select>
+
+            <label for="is_returning">É a sua primeira vez aqui</label>
+            <select id="is_returning" name="ja_e_cliente">
+                <option value="false">Não</option>
+                <option value="true">Sim</option>
+            </select>
+
+            <button type="submit" id="submit-button" disabled>Agendar</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Nails - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

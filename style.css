@@ -1,0 +1,52 @@
+/* Container da lista de horários */
+.schedule-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas de largura igual */
+    gap: 15px; /* Espaço entre os botões */
+    margin-bottom: 20px;
+}
+
+/* Botões de horário */
+.slot-button {
+    background-color: transparent;
+    border: 2px solid #ffb3e6;
+    border-radius: 15px;
+    color: #ff69b4;
+    font-weight: bold;
+    padding: 15px 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Estado de hover e seleção */
+.slot-button:hover,
+.slot-button.selected {
+    background-color: #ff69b4;
+    color: #fff;
+    border-color: #ff69b4;
+}
+
+/* Adicionando estilo para a cor de fundo do corpo, como no layout */
+body {
+    background-color: #fff0f5; /* Ou a cor que você preferir */
+    font-family: Arial, sans-serif;
+}
+
+/* Container para cada dia */
+.date-container {
+    margin-bottom: 25px;
+}
+
+.date-container h4 {
+    text-align: center;
+    color: #ff69b4;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+/* Container de botões para o grid */
+.schedule-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
