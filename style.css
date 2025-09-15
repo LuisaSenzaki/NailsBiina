@@ -28,8 +28,48 @@
 
 /* Adicionando estilo para a cor de fundo do corpo, como no layout */
 body {
-    background-color: #fff0f5; /* Ou a cor que você preferir */
+    background: url(./Assets/bg.png) no-repeat center center/cover;
     font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    margin-top: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    
+}
+
+.logo {
+    background-color: #F798BD;
+    padding: 0px;
+    padding-left: 20px;
+    border-radius: 10px 0px 0px 10px;
+    height: 40px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    background-color: #F798BD;
+    padding: 0px 20px;
+    align-items: center;
+    color: white;
+    border-radius: 0px 10px 10px 0px;
+    height: 40px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
 }
 
 /* Container para cada dia */
@@ -49,4 +89,35 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
+}
+
+.appointment-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.calendar-container h3 {
+    width: 280px;
+    text-align: center;
+    color: #FF5396;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }

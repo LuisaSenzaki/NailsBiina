@@ -5,15 +5,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitButton = document.getElementById('submit-button');
     const appointmentDateInput = document.getElementById('appointment-date');
     const appointmentTimeInput = document.getElementById('appointment-time');
+    const dateSelect = document.getElementById('date-select');
 
     // Endpoints do n8n
-    const GET_SCHEDULES_URL = 'http://localhost:5678/webhook-test/disponivel'; // Buscar horários
-    const WEBHOOK_URL = 'http://localhost:5678/webhook-test/agendar'; // Enviar agendamento
+    const GET_SCHEDULES_URL = 'http://localhost:5678/webhook/disponivel'; // Buscar horários
+    const WEBHOOK_URL = 'http://localhost:5678/webhook/agendar'; // Enviar agendamento
+
+    // Armazena todos os horários para evitar novas requisições
+    let allAvailableSlots = {};
 
     // -------------------------------
-    // Função para buscar horários do n8n e renderizar
+    // 1. Busca horários e preenche a lista de datas
     // -------------------------------
-    async function fetchAndRenderSchedules() {
+    async function fetchAndPopulateDates() {
         scheduleList.innerHTML = 'Carregando horários...';
 
         try {
@@ -21,8 +25,19 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) {
                 throw new Error('Erro ao carregar os horários.');
             }
-            const availableSlotsByDate = await response.json();
-            renderSchedule(availableSlotsByDate);
+            allAvailableSlots = await response.json();
+            
+            // Limpa e preenche o dropdown de datas
+            dateSelect.innerHTML = '<option value="">Selecione um dia</option>';
+            Object.keys(allAvailableSlots).forEach(date => {
+                const option = document.createElement('option');
+                option.value = date;
+                option.textContent = new Date(date).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+                dateSelect.appendChild(option);
+            });
+            
+            // Limpa os horários da tela inicial
+            scheduleList.innerHTML = '';
         } catch (error) {
             console.error('Erro ao buscar horários:', error);
             scheduleList.innerHTML = 'Não foi possível carregar os horários.';
@@ -30,48 +45,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------
-    // Renderiza os horários no HTML
+    // 2. Lida com a mudança de data e renderiza horários
     // -------------------------------
-    function renderSchedule(availableSlotsByDate) {
-        scheduleList.innerHTML = ''; // Limpa a lista existente
-
-        for (const date in availableSlotsByDate) {
-            if (availableSlotsByDate.hasOwnProperty(date)) {
-                // Contêiner da data
-                const dateContainer = document.createElement('div');
-                dateContainer.className = 'date-container';
-
-                // Cabeçalho da data
-                const dateHeader = document.createElement('h4');
-                dateHeader.textContent = new Date(date).toLocaleDateString('pt-BR', {
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long'
-                });
-                dateContainer.appendChild(dateHeader);
-
-                // Contêiner para os horários
-                const timeButtonsContainer = document.createElement('div');
-                timeButtonsContainer.className = 'schedule-list-grid';
-
-                // Cria os botões de horário
-                availableSlotsByDate[date].forEach(time => {
-                    const button = document.createElement('button');
-                    button.className = 'slot-button';
-                    button.textContent = time;
-                    button.setAttribute('data-date', date);
-                    button.setAttribute('data-time', time);
-                    timeButtonsContainer.appendChild(button);
-                });
-
-                dateContainer.appendChild(timeButtonsContainer);
-                scheduleList.appendChild(dateContainer);
+    function handleDateChange() {
+        const selectedDate = dateSelect.value;
+        if (selectedDate) {
+            const horarios = allAvailableSlots[selectedDate];
+            if (horarios) {
+                renderSchedule(horarios, selectedDate);
+            } else {
+                scheduleList.innerHTML = 'Não há horários disponíveis para este dia.';
             }
+        } else {
+            scheduleList.innerHTML = ''; // Limpa se nada for selecionado
         }
     }
 
     // -------------------------------
-    // Clique em horário → seleciona
+    // 3. Renderiza os horários no HTML
+    // -------------------------------
+    function renderSchedule(horarios, selectedDate) {
+        scheduleList.innerHTML = ''; // Limpa a lista existente
+        
+        const timeButtonsContainer = document.createElement('div');
+        timeButtonsContainer.className = 'schedule-list-grid';
+        
+        horarios.forEach(time => {
+            const button = document.createElement('button');
+            button.className = 'slot-button';
+            button.textContent = time;
+            button.setAttribute('data-date', selectedDate);
+            button.setAttribute('data-time', time);
+            timeButtonsContainer.appendChild(button);
+        });
+        
+        scheduleList.appendChild(timeButtonsContainer);
+    }
+    
+    // -------------------------------
+    // 4. Lida com a seleção de horário (clique no botão)
     // -------------------------------
     scheduleList.addEventListener('click', (event) => {
         if (event.target.classList.contains('slot-button')) {
@@ -84,16 +96,16 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Habilita o botão de enviar
             submitButton.disabled = false;
-            submitButton.textContent = `Agendar para ${selectedDate} às ${selectedTime}`;
+            submitButton.textContent = `Agendar para ${new Date(selectedDate).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })} às ${selectedTime}`;
 
-            // Remove seleção de outros botões
+            // Remove a seleção de outros botões
             document.querySelectorAll('.slot-button').forEach(btn => btn.classList.remove('selected'));
             event.target.classList.add('selected');
         }
     });
 
     // -------------------------------
-    // Envio do formulário para o n8n
+    // 5. Lida com o envio do formulário
     // -------------------------------
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -136,7 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // -------------------------------
-    // Inicializa a tela
+    // 6. Inicializa a tela
     // -------------------------------
-    fetchAndRenderSchedules();
+    fetchAndPopulateDates();
+    dateSelect.addEventListener('change', handleDateChange);
 });

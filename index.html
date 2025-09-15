@@ -3,64 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendamento Nails - Nome da Empresa</title>
+    <title>Agendamento Nails Bina</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <div>
-            <img>
+        <div class="logo">
+            <img src="./Assets/logo-header.png" alt="Logo Nails Bina">
         </div>
-        <a href="#">agendar</a>
-        <a href="#">seus horários</a>
-        <a href="#">localização</a>
+        <nav>
+            <a href="#">agendar</a>
+            <a href="#">seus horários</a>
+            <a href="#">localização</a>
+        </nav>
     </header>
 
     <main>
-        <div id="status-message"></div>
+        <div class="appointment-section">
+            <h1 class="logo-text">NAILS BINA</h1>
 
-        <div class="calendar-container">
-            <h3>Escolha um horário para agendar seu atendimento:</h3>
-            <div id="schedule-list" class="schedule-list">
+            <div class="calendar-container">
+                <h3>Escolha um horário para agendar seu atendimento:</h3>
+                
+                <div class="date-selection-container">
+                    <label for="date-select">Escolha o dia:</label>
+                    <select id="date-select"></select>
                 </div>
+
+                <div id="schedule-list" class="schedule-list">
+                    </div>
+            </div>
+
+            <form id="appointment-form">
+                <h2>Dados para o Agendamento</h2>
+
+                
+                <input type="hidden" id="appointment-date" name="data">
+                <input type="hidden" id="appointment-time" name="horario">
+
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" id="name" name="nome" placeholder="Insira seu nome..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Insira seu email..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>WhatsApp</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="Insira seu WhatsApp..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Procedimento</label>
+                    <select id="procedure" name="procedimento" required>
+                        <option value="">Selecione um procedimento</option>
+                        <option value="Alongamento de Fibra">Alongamento de Fibra</option>
+                        <option value="Manutenção de Gel">Manutenção de Gel</option>
+                        <option value="Esmaltação em Gel">Esmaltação em Gel</option>
+                        <option value="Manicure Simples">Manicure Simples</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="is_returning">É sua primeira vez aqui?</label>
+                    <div class="radio-group">
+                        <label for="new_client"><input type="radio" id="new_client" name="ja_e_cliente" value="false" checked> Não</label>
+                        <label for="returning_client"><input type="radio" id="returning_client" name="ja_e_cliente" value="true"> Sim</label>
+                    </div>
+                </div>
+
+                <div id="status-message"></div>
+
+                <button type="submit" id="submit-button" disabled>Agendar</button>
+            </form>
         </div>
-
-        <form id="appointment-form">
-            <h2>Dados para o Agendamento</h2>
-            <input type="hidden" id="appointment-date" name="data">
-            <input type="hidden" id="appointment-time" name="horario">
-
-            <label for="name">Nome:</label>
-            <input type="text" id="name" name="nome" required>
-
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-
-            <label for="whatsapp">WhatsApp:</label>
-            <input type="text" id="whatsapp" name="whatsapp" required>
-
-            <label for="procedure">Procedimento:</label>
-            <select id="procedure" name="procedimento" required>
-                <option value="">Selecione um procedimento</option>
-                <option value="Alongamento de Fibra">Alongamento de Fibra</option>
-                <option value="Manutenção de Gel">Manutenção de Gel</option>
-                <option value="Esmaltação em Gel">Esmaltação em Gel</option>
-                <option value="Manicure Simples">Manicure Simples</option>
-            </select>
-
-            <label for="is_returning">É a sua primeira vez aqui</label>
-            <select id="is_returning" name="ja_e_cliente">
-                <option value="false">Não</option>
-                <option value="true">Sim</option>
-            </select>
-
-            <button type="submit" id="submit-button" disabled>Agendar</button>
-        </form>
     </main>
 
     <footer>
-        <p>&copy; 2025 Nails - Todos os direitos reservados.</p>
+        <p>&copy; 2025 Nails Bina. Todos os direitos reservados.</p>
     </footer>
 
     <script src="script.js"></script>
