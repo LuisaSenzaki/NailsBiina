@@ -1,9 +1,18 @@
 /* Container da lista de horários */
 .schedule-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 colunas de largura igual */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 15px; /* Espaço entre os botões */
     margin-bottom: 20px;
+}
+
+* {
+    font-family: "Afacad", sans-serif;
+}
+
+main {
+    margin-bottom: 40px;
 }
 
 /* Botões de horário */
@@ -13,7 +22,7 @@
     border-radius: 15px;
     color: #ff69b4;
     font-weight: bold;
-    padding: 15px 5px;
+    padding: 15px 12px;
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -39,7 +48,12 @@ header {
     align-items: center;
     justify-content: center;
     gap: 0;
-    
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.logo-text {
+    color: #FF5396;
 }
 
 .logo {
@@ -70,6 +84,25 @@ nav {
 nav a{
     color: white;
     text-decoration: none;
+}
+
+.date-selection-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 5px;
+
+}
+
+select {
+    width: 20px;
+    text-decoration: none;
+    height: 20px;
+    border: none;
+    background: none;
+    color:#FF5396;
+    cursor: pointer;
 }
 
 /* Container para cada dia */
@@ -104,8 +137,12 @@ form {
     gap: 20px;
 }
 
-.calendar-container h3 {
+.calendar-container {
     width: 280px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     text-align: center;
     color: #FF5396;
 }
@@ -120,4 +157,64 @@ main {
     display: flex;
     flex-direction: column;
     gap: 5px;
+}
+
+h1 {
+    padding: 0;
+    margin-top: 20px;
+}
+
+h2 {
+    color: #FF5396;
+}
+
+.radio-group label {
+    padding: 8px 15px;
+    background: #FF5396;
+    color: #fff;
+    border-radius: 100px;
+}
+
+label {
+    color: #FF5396;
+}
+
+.radio-group {
+    gap: 30px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+h3 {
+    padding: 0;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#name, #email,#whatsapp {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+}
+
+.form-group-procedimentos {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#submit-button{
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 200px;
+    color: #FF5396;
+    border: 1px solid #FF5396;
 }

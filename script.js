@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Endpoints do n8n
     const GET_SCHEDULES_URL = 'http://localhost:5678/webhook/disponivel'; // Buscar horários
-    const WEBHOOK_URL = 'http://localhost:5678/webhook/agendar'; // Enviar agendamento
+    const WEBHOOK_URL = 'http://localhost:5678/webhook-test/agendar'; // Enviar agendamento
 
     // Armazena todos os horários para evitar novas requisições
     let allAvailableSlots = {};
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
             allAvailableSlots = await response.json();
             
             // Limpa e preenche o dropdown de datas
-            dateSelect.innerHTML = '<option value="">Selecione um dia</option>';
+            dateSelect.innerHTML = '<option class="data-select-input" value=""></option>';
             Object.keys(allAvailableSlots).forEach(date => {
                 const option = document.createElement('option');
                 option.value = date;
